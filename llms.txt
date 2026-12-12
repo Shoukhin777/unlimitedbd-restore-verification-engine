@@ -1,0 +1,18 @@
+# UnlimitedBD Restore Verification Engine
+
+> Verify actual restored directory contents against a trusted expected SHA-256 and byte-count manifest, detecting missing, extra, corrupt and nonregular objects.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [Core](core.py)
+- [CLI](tool.py)
+- [Tests](test_core.py)
+- [License](LICENSE)
+
+Inputs: Trusted manifest of portable relative paths, byte lengths and digests; explicitly selected restored directory.
+
+Outputs: Per-file verification outcomes and completeness gate.
+
+Limits: Read-only file verification; not a backup or restore executor, no application consistency proof or authenticity without an independently trusted manifest. No symlinks, up to 1000 files, 64 GiB total.
